@@ -8,3 +8,5 @@ Cisco's C8200L-1N-4T is a documented reference for this workload. Cisco lists fo
 - Latency and power: target 20% lower p99 latency at matched offered traffic and 20% less loaded wall power. Record idle power separately.
 - Interoperability: pass IPv4/IPv6 forwarding, VLAN tagging, and IKEv2/IPsec tunnel setup and rekey against one Cisco peer and one independent implementation.
 - Management: pass local provisioning, route inspection, configuration export and restore, and signed upgrade and rollback. Target 20% lower median task time with the same operators and starting state.
+
+See the [validation plan and synthetic examples](validation.md) for the offline benchmark check.
