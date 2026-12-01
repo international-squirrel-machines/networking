@@ -8,3 +8,5 @@ Cisco lists eight Gigabit copper ports, 16 Gbps switching capacity and 11.90 mil
 - Latency and power: target 20% lower p99 latency at matched load and 20% lower loaded wall power. Record idle power with all links up.
 - Interoperability: pass tagged and untagged VLAN traffic, RSTP loop recovery, LACP failover, and LLDP neighbor discovery with Cisco and independent peers.
 - Management: pass VLAN setup, port counters, configuration export and restore, and signed upgrade and rollback. Target 20% lower median task time from factory defaults.
+
+See the [validation plan](validation.md) and [synthetic result fixture](example-results.json) for the offline benchmark check.
