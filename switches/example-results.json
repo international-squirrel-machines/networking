@@ -1,0 +1,71 @@
+{
+  "synthetic": true,
+  "reference": {
+    "model": "Synthetic reference",
+    "firmware": "synthetic",
+    "profile": "eight-port/64-byte/1gbe/paired",
+    "rx_mpps_by_ingress": [
+      [1.488, 1.488, 1.488, 1.488, 1.488, 1.488, 1.488, 1.488],
+      [1.488, 1.488, 1.488, 1.488, 1.488, 1.488, 1.488, 1.488],
+      [1.488, 1.488, 1.488, 1.488, 1.488, 1.488, 1.488, 1.488]
+    ],
+    "loss_frames": [0, 0, 0],
+    "p99_us": [10, 10, 10],
+    "idle_w": [3, 3, 3],
+    "loaded_w": [10, 10, 10],
+    "interop": {
+      "vlan_tagged": true,
+      "vlan_untagged": true,
+      "rstp_recovery": true,
+      "lacp_failover": true,
+      "lldp": true
+    },
+    "independent_peer_pass": true,
+    "management": {
+      "vlan_setup": true,
+      "port_counters": true,
+      "config_export_restore": true,
+      "signed_upgrade_rollback": true
+    },
+    "task_seconds": {
+      "vlan_setup": [30, 30, 30],
+      "port_counters": [30, 30, 30],
+      "config_export_restore": [30, 30, 30],
+      "signed_upgrade_rollback": [30, 30, 30]
+    }
+  },
+  "candidate": {
+    "model": "Synthetic candidate",
+    "firmware": "synthetic",
+    "profile": "eight-port/64-byte/1gbe/paired",
+    "rx_mpps_by_ingress": [
+      [1.488, 1.488, 1.488, 1.488, 1.488, 1.488, 1.488, 1.488],
+      [1.488, 1.488, 1.488, 1.488, 1.488, 1.488, 1.488, 1.488],
+      [1.488, 1.488, 1.488, 1.488, 1.488, 1.488, 1.488, 1.488]
+    ],
+    "loss_frames": [0, 0, 0],
+    "p99_us": [8, 8, 8],
+    "idle_w": [3, 3, 3],
+    "loaded_w": [8, 8, 8],
+    "interop": {
+      "vlan_tagged": true,
+      "vlan_untagged": true,
+      "rstp_recovery": true,
+      "lacp_failover": true,
+      "lldp": true
+    },
+    "independent_peer_pass": true,
+    "management": {
+      "vlan_setup": true,
+      "port_counters": true,
+      "config_export_restore": true,
+      "signed_upgrade_rollback": true
+    },
+    "task_seconds": {
+      "vlan_setup": [29, 29, 29],
+      "port_counters": [29, 29, 29],
+      "config_export_restore": [29, 29, 29],
+      "signed_upgrade_rollback": [29, 29, 29]
+    }
+  }
+}
