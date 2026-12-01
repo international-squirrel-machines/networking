@@ -1,0 +1,105 @@
+{
+  "synthetic": true,
+  "reference": {
+    "model": "Synthetic reference",
+    "firmware": "synthetic",
+    "profile": "four-port/ipv4-1400/ipsec-1400/ipsec-imix",
+    "throughput": {
+      "ipv4_1400": {
+        "goodput_mbps": [3800, 3800, 3800],
+        "loss_packets": [0, 0, 0]
+      },
+      "ipsec_1400": {
+        "goodput_mbps": [500, 500, 500],
+        "loss_packets": [0, 0, 0]
+      },
+      "ipsec_imix": {
+        "goodput_mbps": [400, 400, 400],
+        "loss_packets": [0, 0, 0]
+      }
+    },
+    "p50_us": [6, 6, 6],
+    "p99_us": [20, 20, 20],
+    "idle_w": [10, 10, 10],
+    "loaded_w": [20, 20, 20],
+    "interop": {
+      "cisco": {
+        "ipv4": true,
+        "ipv6": true,
+        "vlan_tagging": true,
+        "ikev2_setup": true,
+        "ipsec_rekey": true
+      },
+      "independent": {
+        "ipv4": true,
+        "ipv6": true,
+        "vlan_tagging": true,
+        "ikev2_setup": true,
+        "ipsec_rekey": true
+      }
+    },
+    "management": {
+      "local_provisioning": true,
+      "route_inspection": true,
+      "config_export_restore": true,
+      "signed_upgrade_rollback": true
+    },
+    "task_seconds": {
+      "local_provisioning": [30, 30, 30],
+      "route_inspection": [30, 30, 30],
+      "config_export_restore": [30, 30, 30],
+      "signed_upgrade_rollback": [30, 30, 30]
+    }
+  },
+  "candidate": {
+    "model": "Synthetic passing candidate",
+    "firmware": "synthetic",
+    "profile": "four-port/ipv4-1400/ipsec-1400/ipsec-imix",
+    "throughput": {
+      "ipv4_1400": {
+        "goodput_mbps": [3800, 3800, 3800],
+        "loss_packets": [0, 0, 0]
+      },
+      "ipsec_1400": {
+        "goodput_mbps": [600, 600, 600],
+        "loss_packets": [0, 0, 0]
+      },
+      "ipsec_imix": {
+        "goodput_mbps": [480, 480, 480],
+        "loss_packets": [0, 0, 0]
+      }
+    },
+    "p50_us": [6, 6, 6],
+    "p99_us": [16, 16, 16],
+    "idle_w": [10, 10, 10],
+    "loaded_w": [16, 16, 16],
+    "interop": {
+      "cisco": {
+        "ipv4": true,
+        "ipv6": true,
+        "vlan_tagging": true,
+        "ikev2_setup": true,
+        "ipsec_rekey": true
+      },
+      "independent": {
+        "ipv4": true,
+        "ipv6": true,
+        "vlan_tagging": true,
+        "ikev2_setup": true,
+        "ipsec_rekey": true
+      }
+    },
+    "management": {
+      "local_provisioning": true,
+      "route_inspection": true,
+      "config_export_restore": true,
+      "signed_upgrade_rollback": true
+    },
+    "task_seconds": {
+      "local_provisioning": [29, 29, 29],
+      "route_inspection": [29, 29, 29],
+      "config_export_restore": [29, 29, 29],
+      "signed_upgrade_rollback": [29, 29, 29]
+    }
+  }
+}
