@@ -10,3 +10,5 @@ Cisco's C8200L-1N-4T is a documented reference for this workload. Cisco lists fo
 - Management: pass local provisioning, route inspection, configuration export and restore, and signed upgrade and rollback. Target 20% lower median task time with the same operators and starting state.
 
 See the [validation plan and synthetic examples](validation.md) for the offline benchmark check.
+
+See the [offline static route lookup tool](static_routes.md).
