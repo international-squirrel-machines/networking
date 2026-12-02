@@ -1,0 +1,111 @@
+{
+  "synthetic": true,
+  "device": "Synthetic 4-port repeater",
+  "profile": "4-port/10BASE-T/half-duplex/64-byte",
+  "frame_bytes": 64,
+  "single_sender": [
+    {
+      "sent_frames": 14880,
+      "received_frames": 14880,
+      "seconds": 1
+    },
+    {
+      "sent_frames": 14880,
+      "received_frames": 14880,
+      "seconds": 1
+    },
+    {
+      "sent_frames": 14880,
+      "received_frames": 14880,
+      "seconds": 1
+    }
+  ],
+  "repeat_p99_us": [
+    4,
+    5,
+    4.1
+  ],
+  "loaded_w": [
+    2.5,
+    2.6,
+    2.7
+  ],
+  "two_senders": [
+    {
+      "frame_goodput_mbps": 5.8,
+      "recovered": true
+    },
+    {
+      "frame_goodput_mbps": 5.7,
+      "recovered": false
+    },
+    {
+      "frame_goodput_mbps": 5.9,
+      "recovered": true
+    }
+  ],
+  "peers": [
+    {
+      "implementation": "Synthetic stack A",
+      "ports": {
+        "1": {
+          "link": true,
+          "bidirectional_frames": true,
+          "collision_recovery": true
+        },
+        "2": {
+          "link": true,
+          "bidirectional_frames": true,
+          "collision_recovery": true
+        },
+        "3": {
+          "link": true,
+          "bidirectional_frames": true,
+          "collision_recovery": true
+        },
+        "4": {
+          "link": true,
+          "bidirectional_frames": true,
+          "collision_recovery": true
+        }
+      }
+    },
+    {
+      "implementation": "Synthetic stack B",
+      "ports": {
+        "1": {
+          "link": true,
+          "bidirectional_frames": true,
+          "collision_recovery": true
+        },
+        "2": {
+          "link": true,
+          "bidirectional_frames": true,
+          "collision_recovery": true
+        },
+        "3": {
+          "link": true,
+          "bidirectional_frames": true,
+          "collision_recovery": true
+        },
+        "4": {
+          "link": true,
+          "bidirectional_frames": true,
+          "collision_recovery": false
+        }
+      }
+    }
+  ],
+  "led_seconds": {
+    "disconnected_port": [
+      14,
+      16,
+      12
+    ],
+    "sustained_collisions": [
+      30,
+      23,
+      21
+    ]
+  }
+}
