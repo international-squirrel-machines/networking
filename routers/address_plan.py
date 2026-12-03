@@ -1,0 +1,65 @@
+"""Validate a proposed LAN address plan before configuring routers."""
+
+import argparse
+from collections import defaultdict
+from ipaddress import ip_address, ip_network
+import json
+from pathlib import Path
+
+
+def required_label(record, key):
+    value = record[key]
+    if not isinstance(value, str) or not value or value != value.strip():
+        raise ValueError(f"{key} must be nonempty text without surrounding whitespace")
+    return value
+
+
+def validate(plan):
+    entries = plan["segments"]
+    if not isinstance(entries, list) or not entries:
+        raise ValueError("segments must be a nonempty list")
+    segments = set()
+    domains = defaultdict(list)
+    conflicts = []
+    for entry in entries:
+        domain = required_label(entry, "domain")
+        name = required_label(entry, "name")
+        network = ip_network(required_label(entry, "prefix"))
+        gateway = ip_address(required_label(entry, "gateway"))
+        key = (domain, name, network.version)
+        if key in segments:
+            raise ValueError(f"duplicate segment {domain}/{name} for IPv{network.version}")
+        segments.add(key)
+        if gateway.version != network.version or gateway not in network:
+            raise ValueError(f"gateway {gateway} is outside {network}")
+        if network.version == 4 and network.prefixlen < 31 and gateway in (
+            network.network_address, network.broadcast_address
+        ):
+            raise ValueError(f"gateway {gateway} is a reserved endpoint of {network}")
+
+        peers = domains[domain, network.version]
+        for other_name, other_network in peers:
+            if network.overlaps(other_network):
+                conflicts.append({
+                    "domain": domain,
+                    "first": {"segment": other_name, "prefix": str(other_network)},
+                    "second": {"segment": name, "prefix": str(network)},
+                })
+        peers.append((name, network))
+    return {"segments": len(entries), "conflicts": conflicts, "valid": not conflicts}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", type=Path)
+    args = parser.parse_args()
+    try:
+        report = validate(json.loads(args.plan.read_text(encoding="utf-8")))
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        parser.exit(2, f"Invalid plan: {error}\n")
+    print(json.dumps(report, indent=2))
+    return 0 if report["valid"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

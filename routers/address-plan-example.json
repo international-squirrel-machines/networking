@@ -1,0 +1,28 @@
+{
+  "segments": [
+    {
+      "domain": "office",
+      "name": "staff",
+      "prefix": "192.0.2.0/26",
+      "gateway": "192.0.2.1"
+    },
+    {
+      "domain": "office",
+      "name": "staff",
+      "prefix": "2001:db8:1::/64",
+      "gateway": "2001:db8:1::1"
+    },
+    {
+      "domain": "office",
+      "name": "guest",
+      "prefix": "192.0.2.64/26",
+      "gateway": "192.0.2.65"
+    },
+    {
+      "domain": "lab",
+      "name": "sandbox",
+      "prefix": "192.0.2.0/24",
+      "gateway": "192.0.2.1"
+    }
+  ]
+}
