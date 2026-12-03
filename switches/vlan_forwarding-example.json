@@ -1,0 +1,20 @@
+{
+  "ports": {
+    "desk": {
+      "mode": "access",
+      "vlan": 10
+    },
+    "guest": {
+      "mode": "access",
+      "vlan": 20
+    },
+    "uplink": {
+      "mode": "trunk",
+      "vlans": [
+        10,
+        20
+      ],
+      "native_vlan": 20
+    }
+  }
+}

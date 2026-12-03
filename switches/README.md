@@ -10,3 +10,5 @@ Cisco lists eight Gigabit copper ports, 16 Gbps switching capacity and 11.90 mil
 - Management: pass VLAN setup, port counters, configuration export and restore, and signed upgrade and rollback. Target 20% lower median task time from factory defaults.
 
 See the [validation plan](validation.md) and [synthetic result fixture](example-results.json) for the offline benchmark check.
+
+See the [offline VLAN forwarding tool](vlan_forwarding.md).
