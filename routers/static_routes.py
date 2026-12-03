@@ -12,12 +12,15 @@ def evaluate(config, query):
     destination = ip_address(query[0])
     interfaces = {}
     routes = {}
+    local_addresses = set()
     for name, prefixes in config["interfaces"].items():
         if not name or not isinstance(prefixes, list) or not prefixes:
             raise ValueError("each interface needs a name and address list")
         if any(not isinstance(prefix, str) for prefix in prefixes):
             raise ValueError("interface prefixes must be strings")
-        networks = tuple(ip_interface(prefix).network for prefix in prefixes)
+        addresses = tuple(ip_interface(prefix) for prefix in prefixes)
+        local_addresses.update((address.version, int(address.ip)) for address in addresses)
+        networks = tuple(address.network for address in addresses)
         interfaces[name] = networks
         for network in set(networks):
             if network in routes:
@@ -32,11 +35,20 @@ def evaluate(config, query):
             raise ValueError(f"duplicate route for {network}")
         interface = entry["interface"]
         next_hop = ip_address(entry["next_hop"])
-        if next_hop.version != network.version or not any(
-            next_hop.version == link.version and next_hop in link
-            for link in interfaces[interface]
-        ):
+        links = (
+            link for link in interfaces[interface]
+            if next_hop.version == link.version and next_hop in link
+        )
+        link = max(links, key=lambda prefix: prefix.prefixlen, default=None)
+        if next_hop.version != network.version or link is None:
             raise ValueError(f"next hop {next_hop} must be on-link for {interface}")
+        if (next_hop.version, int(next_hop)) in local_addresses:
+            raise ValueError(f"next hop {next_hop} is a local interface address")
+        if (
+            link.version == 4 and link.prefixlen < 31
+            and next_hop in (link.network_address, link.broadcast_address)
+        ):
+            raise ValueError(f"next hop {next_hop} is a network or broadcast address on {link}")
         routes[network] = {"interface": interface, "next_hop": str(next_hop)}
 
     matches = (prefix for prefix in routes if prefix.version == destination.version and destination in prefix)
