@@ -6,6 +6,10 @@ from ipaddress import ip_address, ip_network
 import json
 from pathlib import Path
 
+MAX_PLAN_BYTES = 1024 * 1024
+MAX_SEGMENTS = 2048
+MAX_CONFLICTS = 100
+
 
 def required_label(record, key):
     value = record[key]
@@ -18,9 +22,12 @@ def validate(plan):
     entries = plan["segments"]
     if not isinstance(entries, list) or not entries:
         raise ValueError("segments must be a nonempty list")
+    if len(entries) > MAX_SEGMENTS:
+        raise ValueError(f"plan exceeds {MAX_SEGMENTS} segment records")
     segments = set()
     domains = defaultdict(list)
     conflicts = []
+    conflicts_truncated = False
     for entry in entries:
         domain = required_label(entry, "domain")
         name = required_label(entry, "name")
@@ -38,15 +45,21 @@ def validate(plan):
             raise ValueError(f"gateway {gateway} is a reserved endpoint of {network}")
 
         peers = domains[domain, network.version]
-        for other_name, other_network in peers:
+        for other_name, other_network in (() if conflicts_truncated else peers):
             if network.overlaps(other_network):
+                if len(conflicts) == MAX_CONFLICTS:
+                    conflicts_truncated = True
+                    break
                 conflicts.append({
                     "domain": domain,
                     "first": {"segment": other_name, "prefix": str(other_network)},
                     "second": {"segment": name, "prefix": str(network)},
                 })
         peers.append((name, network))
-    return {"segments": len(entries), "conflicts": conflicts, "valid": not conflicts}
+    report = {"segments": len(entries), "conflicts": conflicts, "valid": not conflicts}
+    if conflicts_truncated:
+        report["conflicts_truncated"] = True
+    return report
 
 
 def main():
@@ -54,8 +67,12 @@ def main():
     parser.add_argument("plan", type=Path)
     args = parser.parse_args()
     try:
-        report = validate(json.loads(args.plan.read_text(encoding="utf-8")))
-    except (OSError, ValueError, TypeError, KeyError) as error:
+        with args.plan.open("rb") as source:
+            payload = source.read(MAX_PLAN_BYTES + 1)
+        if len(payload) > MAX_PLAN_BYTES:
+            raise ValueError(f"plan exceeds {MAX_PLAN_BYTES} bytes")
+        report = validate(json.loads(payload.decode("utf-8")))
+    except (OSError, ValueError, TypeError, KeyError, RecursionError) as error:
         parser.exit(2, f"Invalid plan: {error}\n")
     print(json.dumps(report, indent=2))
     return 0 if report["valid"] else 1
