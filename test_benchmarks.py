@@ -7,8 +7,36 @@ import sys
 import tempfile
 import unittest
 
+from unittest.mock import patch
+
+from routers import address_plan
+
 
 NETWORKING = Path(__file__).resolve().parent
+
+
+def segment(name, gateway="192.0.2.1"):
+    return {"domain": "office", "name": name, "prefix": "192.0.2.0/24", "gateway": gateway}
+
+
+class AddressPlanTests(unittest.TestCase):
+    def test_conflict_limit_distinguishes_exact_count_from_truncation(self):
+        entries = [segment(name) for name in ("one", "two", "three", "four")]
+        with patch.object(address_plan, "MAX_CONFLICTS", 3):
+            exact = address_plan.validate({"segments": entries[:3]})
+            capped = address_plan.validate({"segments": entries})
+            with self.assertRaisesRegex(ValueError, "outside"):
+                address_plan.validate({"segments": entries + [segment("last", gateway="203.0.113.1")]})
+        self.assertNotIn("conflicts_truncated", exact)
+        self.assertEqual(capped["conflicts"], exact["conflicts"])
+        self.assertTrue(capped["conflicts_truncated"])
+        self.assertFalse(capped["valid"])
+
+    def test_segment_limit(self):
+        with patch.object(address_plan, "MAX_SEGMENTS", 1):
+            self.assertTrue(address_plan.validate({"segments": [segment("one")]})["valid"])
+            with self.assertRaisesRegex(ValueError, "segment records"):
+                address_plan.validate({"segments": [segment("one"), segment("two")]})
 
 
 class BenchmarkCheckerTests(unittest.TestCase):

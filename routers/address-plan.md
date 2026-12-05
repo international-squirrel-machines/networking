@@ -11,3 +11,5 @@ python networking/routers/address_plan.py networking/routers/address-plan-exampl
 ```
 
 Exit code 0 means no overlaps were found. Exit code 1 reports overlapping segment pairs. Exit code 2 indicates a malformed plan or invalid gateway.
+
+Plans may contain up to 2,048 segment records and occupy up to 1 MiB as UTF-8 JSON. The report includes at most 100 overlapping pairs and adds `conflicts_truncated: true` when additional pairs exist. All segment records are checked for validity even when the conflict list is full.
